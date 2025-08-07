@@ -1,0 +1,84 @@
+📝 Docker Baby-Step Notes for Running a Java API (with Source Files)
+
+📁 1. Project Structure Example:
+java-quotes-app/
+├── Dockerfile
+├── quotes.txt
+└── src/
+    └── Main.java
+
+🛠️ 2. Sample Dockerfile:
+-----------------------------------
+FROM openjdk:17-jdk-alpine
+
+WORKDIR /app
+
+# Copy files into the container
+COPY src/Main.java .
+COPY quotes.txt .
+
+# Compile Java
+RUN javac Main.java
+
+# Run Java app
+CMD ["java", "Main"]
+-----------------------------------
+
+🔨 3. Build Docker Image:
+docker build -t java-app .
+
+▶️ 4. Run the Container (for API on port 8000):
+docker run -d -p 8000:8000 --name my-java-app java-app
+
+🌐 5. Access the API:
+- Local: http://localhost:8000/
+- Remote EC2: http://<your-server-ip>:8000/
+
+📦 6. See Running Containers:
+docker ps
+
+🧭 7. Enter Inside Container:
+docker exec -it my-java-app sh
+cd /app
+ls
+
+🛑 8. Stop and Remove Container:
+docker stop my-java-app
+docker rm my-java-app
+
+🧹 9. Remove Docker Image (Optional):
+docker rmi java-app
+
+🧨 BONUS: Completely Remove Docker (Ubuntu):
+-----------------------------------
+sudo apt-get purge docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+sudo rm -rf /var/lib/docker
+sudo rm -rf /var/lib/containerd
+sudo apt-get autoremove
+sudo apt-get autoclean
+-----------------------------------
+
+♻️ Reinstall Docker:
+-----------------------------------
+sudo apt-get update
+sudo apt-get install \
+    ca-certificates \
+    curl \
+    gnupg
+
+sudo install -m 0755 -d /etc/apt/keyrings
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+
+echo \
+  "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu \
+  $(lsb_release -cs) stable" | \
+  sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+
+sudo apt-get update
+sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+-----------------------------------
+
+✅ Test Docker Installation:
+docker --version
+
+🏁 You're ready to go!

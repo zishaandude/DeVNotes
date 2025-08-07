@@ -1,0 +1,90 @@
+===============================
+🐳 DOCKER JAVA CHEAT SHEET
+===============================
+
+🧠 WHAT IS A DOCKERFILE?
+-------------------------------
+A Dockerfile is a text file with instructions to:
+1. Set up an environment
+2. Copy your code inside it
+3. Compile or install things
+4. Tell Docker how to run your app
+
+📁 EXAMPLE PROJECT STRUCTURE:
+--------------------------------
+java-quotes-app/
+├── Dockerfile
+├── quotes.txt
+└── src/
+    └── Main.java
+
+📝 SAMPLE DOCKERFILE:
+-------------------------------
+# Use Java base image
+FROM openjdk:17-jdk-alpine
+
+# Set working directory in container
+WORKDIR /app
+
+# Copy source code and data into container
+COPY src/Main.java .
+COPY quotes.txt .
+
+# Compile Java code
+RUN javac Main.java
+
+# Run the compiled app
+CMD ["java", "Main"]
+
+⚙️ BUILDING THE IMAGE:
+-------------------------------
+Open terminal in project folder:
+
+docker build -t java-quotes-app .
+
+💻 RUNNING THE CONTAINER:
+-------------------------------
+docker run java-quotes-app
+
+🛠️ USEFUL DOCKER COMMANDS:
+-------------------------------
+
+| Command                             | What it does                      |
+| ----------------------------------- | --------------------------------- |
+| `docker build -t java-quotes-app .` | Build image from Dockerfile       |
+| `docker run java-quotes-app`        | Run the Java app container        |
+| `docker ps`                         | See running containers            |
+| `docker ps -a`                      | See all containers (even stopped) |
+| `docker images`                     | List all built images             |
+| `docker rmi java-quotes-app`        | Delete image (if needed)          |
+| `docker rm <container_id>`          | Remove container                  |
+| `docker exec -it <container_id> sh` | Enter running container shell     |
+| `docker system prune`               | Clean up unused containers/images |
+
+✅ DAILY PRACTICE ROUTINE:
+-------------------------------
+1. Edit Main.java and quotes.txt
+2. Build image:
+   docker build -t java-quotes-app .
+3. Run container:
+   docker run java-quotes-app
+4. (Optional) Debug or explore:
+   docker run -it java-quotes-app sh
+   ls
+5. Repeat daily!
+
+🎯 CHALLENGES TO PRACTICE:
+-------------------------------
+- Add another Java class
+- Move quotes.txt into a subfolder
+- Make your Java app take user input
+- Display multiple quotes using a loop
+- Use COPY . . to copy all files at once
+- Practice cleaning up images & containers
+
+✅ REMEMBER:
+-------------------------------
+- Always start Dockerfile with FROM
+- Use WORKDIR for cleaner paths
+- COPY files before compiling (RUN)
+- CMD is the last instruction (runs app)
